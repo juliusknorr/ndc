@@ -9,7 +9,7 @@
         "php-di/php-di": "^7",
         "composer/semver": "^3.2",
         "knplabs/github-api": "^3.0",
-        "guzzlehttp/guzzle": "^7.0.1",
+        "guzzlehttp/guzzle": "^8.0.0",
         "http-interop/http-factory-guzzle": "^1.0",
         "spatie/async": "^1.5",
         "symfony/process": "^6.0",
