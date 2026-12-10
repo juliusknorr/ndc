@@ -31,6 +31,9 @@
         "allow-plugins": {
             "php-http/discovery": true,
             "bamarni/composer-bin-plugin": true
+        },
+        "platform": {
+            "php": "8.3.0"
         }
     },
     "require-dev": {
@@ -40,8 +43,8 @@
     "scripts": {
         "build": "vendor/bin/box compile",
 		"cs:check": "vendor/bin/php-cs-fixer fix --dry-run --diff",
-		"cs:fix": "php-cs-fixer fix",
-		"lint": "find . -name \\*.php -and -path './src/' -print0 | xargs -0 -n1 php -l",
+		"cs:fix": "vendor/bin/php-cs-fixer fix",
+		"lint": "find src ndc.php -name \\*.php -print0 | xargs -0 -n1 php -l",
 		"psalm": "psalm.phar",
 		"psalm:fix": "psalm.phar --alter --issues=InvalidReturnType,InvalidNullableReturnType,MismatchingDocblockParamType,MismatchingDocblockReturnType,MissingParamType,InvalidFalsableReturnType",
 		"post-install-cmd": [
