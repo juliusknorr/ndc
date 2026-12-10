@@ -54,7 +54,9 @@ class Version extends Command {
 		$existingVersion = explode('-', $currentVersion);
 		$existingPostfix = $existingVersion[1] ?? null;
 		$existingVersion = $existingVersion[0] ?? null;
-		$existingVersion = array_map(function ($i) { return (int)$i; }, explode('.', $existingVersion));
+		$existingVersion = array_map(function ($i) {
+			return (int)$i;
+		}, explode('.', $existingVersion));
 
 		$newVersion = $existingVersion;
 		if ($level === 'patch') {

@@ -17,14 +17,17 @@ class Changelog {
 	private const MAX_THREAD_BUFFER = 10485760;
 	private $changelogEntries = [];
 
-	public function __construct(private AppContext $appContext, private GitContext $gitContext) {
-		
+	public function __construct(
+		private AppContext $appContext,
+		private GitContext $gitContext,
+	) {
+
 	}
 
 	/**
 	 * Fetch commits between base and current version
 	 */
-	public function fetchPullrequests(string $branch = null, $previousVersion, OutputInterface $output = null) {
+	public function fetchPullrequests(?string $branch, $previousVersion, ?OutputInterface $output = null) {
 		$branch = $branch ?? $this->gitContext->getBranchName();
 		$orgName = $this->gitContext->getGithubOrg();
 		$repoName = $this->gitContext->getGithubRepo();
@@ -36,7 +39,7 @@ class Changelog {
 			$diff = $repo->commits()->compare($orgName, $repoName, $previousVersion, $branch);
 		} catch (RuntimeException $e) {
 			if ($e->getMessage() === 'Not Found') {
-				$output->writeln('<error>Could not find base or head reference on ' . $repoName. '.</error>');
+				$output->writeln('<error>Could not find base or head reference on ' . $repoName . '.</error>');
 				die(1);
 			}
 			throw $e;
@@ -48,7 +51,7 @@ class Changelog {
 			[$firstLine,] = explode("\n", $fullMessage, 2);
 			if (strpos($firstLine, 'Merge pull request #') === 0) {
 				$firstLine = substr($firstLine, 20);
-				list($number, ) = explode(" ", $firstLine, 2);
+				[$number, ] = explode(' ', $firstLine, 2);
 				$pullRequests[] = $number;
 				$output->writeln('PR ' . $number);
 			}
@@ -95,7 +98,6 @@ class Changelog {
 		$output->writeln('');
 	}
 
-
 	private function processPullRequest(array $prData): void {
 		$labels = array_map(fn ($label) => $label['name'], $prData['labels']);
 		if (in_array('enhancement', $labels, true)) {
@@ -135,7 +137,6 @@ class Changelog {
 		}
 		$this->changelogEntries = $entries;
 	}
-	
 
 	public function getChangelogEntry(string $version, OutputInterface $output): void {
 		$output->writeln('## ' . $version);
@@ -158,7 +159,7 @@ class Changelog {
 			$user = ' @' . $pullRequest['user']['login'];
 
 			// strip branch prefix [stableXX] that may be added by the backport bot
-			$branchPrefix = '[' . $this->gitContext->getBranchName(). '] ';
+			$branchPrefix = '[' . $this->gitContext->getBranchName() . '] ';
 			if (mb_strpos($title, $branchPrefix) === 0) {
 				$title = mb_substr($title, mb_strlen($branchPrefix));
 			}
@@ -171,7 +172,5 @@ class Changelog {
 		}
 		$output->writeln('');
 	}
-
-
 
 }

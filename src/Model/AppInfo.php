@@ -18,7 +18,10 @@ class AppInfo {
 	private SimpleXMLElement $xmlSource;
 	public SimpleXMLElement $dependencies;
 
-	public function __construct(SimpleXMLElement $xmlSource, private AppContext $appContext) {
+	public function __construct(
+		SimpleXMLElement $xmlSource,
+		private AppContext $appContext,
+	) {
 		if (!isset($xmlSource->id)) {
 			throw new \InvalidArgumentException('Invalid appinfo passed');
 		}

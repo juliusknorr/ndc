@@ -30,9 +30,8 @@ class ConfigContext {
 		$this->config['github_token'] = $githubToken;
 	}
 
-
 	public function write() {
 		// TODO write config
-		echo "<?php return " . var_export($this->config, true) . ";\n";
+		echo '<?php return ' . var_export($this->config, true) . ";\n";
 	}
 }

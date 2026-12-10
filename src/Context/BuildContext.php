@@ -19,6 +19,6 @@ class BuildContext {
 	}
 
 	public function canBuild() {
-		
+
 	}
 }

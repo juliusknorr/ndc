@@ -13,7 +13,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class Status extends Command {
 
-	public function __construct(private AppContext $appContext, private GitContext $gitContext, private BuildContext $buildContext) {
+	public function __construct(
+		private AppContext $appContext,
+		private GitContext $gitContext,
+		private BuildContext $buildContext,
+	) {
 		parent::__construct();
 	}
 
@@ -36,7 +40,7 @@ class Status extends Command {
 			$output->writeln(' - Current branch: ' . $this->gitContext->getBranchName());
 			$output->writeln(' - Github repo: ' . $this->gitContext->getGithubOrg() . '/' . $this->gitContext->getGithubRepo());
 			$output->writeln('');
-			
+
 			$output->writeln('Build requirements: ');
 			$output->writeln(' - npm ' . $this->buildContext->getNpmVersion());
 			$output->writeln(' - node ' . $this->buildContext->getNodeVersion());

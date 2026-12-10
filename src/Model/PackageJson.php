@@ -8,7 +8,9 @@ class PackageJson {
 
 	private $data;
 
-	public function __construct(private string $path) {
+	public function __construct(
+		private string $path,
+	) {
 		$jsonString = file_get_contents($this->path);
 		var_dump($this->path);
 		var_dump($jsonString);
@@ -38,16 +40,16 @@ class PackageJson {
 	 * Originally licensed under MIT by Dave Perrett <mail@recursive-design.com>
 	 *
 	 *
-	 * @param  string $json
-	 * @param  bool   $unescapeUnicode Un escape unicode
-	 * @param  bool   $unescapeSlashes Un escape slashes
+	 * @param string $json
+	 * @param bool $unescapeUnicode Un escape unicode
+	 * @param bool $unescapeSlashes Un escape slashes
 	 * @return string
 	 */
 	public static function format($json, $unescapeUnicode, $unescapeSlashes) {
 		$result = '';
 		$pos = 0;
 		$strLen = strlen($json);
-		$indentStr = "  "; // FIXME: might be able to detect existing indent
+		$indentStr = '  '; // FIXME: might be able to detect existing indent
 		$newLine = "\n";
 		$outOfQuotes = true;
 		$buffer = '';
@@ -58,16 +60,16 @@ class PackageJson {
 			$char = substr($json, $i, 1);
 
 			// Are we inside a quoted string?
-			if ('"' === $char && $noescape) {
+			if ($char === '"' && $noescape) {
 				$outOfQuotes = !$outOfQuotes;
 			}
 
 			if (!$outOfQuotes) {
 				$buffer .= $char;
-				$noescape = '\\' === $char ? !$noescape : true;
+				$noescape = $char === '\\' ? !$noescape : true;
 				continue;
 			}
-			if ('' !== $buffer) {
+			if ($buffer !== '') {
 				if ($unescapeSlashes) {
 					$buffer = str_replace('\\/', '/', $buffer);
 				}
@@ -81,7 +83,7 @@ class PackageJson {
 							$code = hexdec($match[2]);
 							// 0xD800..0xDFFF denotes UTF-16 surrogate pair which won't be unescaped
 							// see https://github.com/composer/composer/issues/7510
-							if (0xD800 <= $code && 0xDFFF >= $code) {
+							if ($code >= 0xD800 && $code <= 0xDFFF) {
 								return $match[0];
 							}
 
@@ -96,19 +98,19 @@ class PackageJson {
 					}, $buffer);
 				}
 
-				$result .= $buffer.$char;
+				$result .= $buffer . $char;
 				$buffer = '';
 				continue;
 			}
 
-			if (':' === $char) {
+			if ($char === ':') {
 				// Add a space after the : character
 				$char .= ' ';
-			} elseif ('}' === $char || ']' === $char) {
+			} elseif ($char === '}' || $char === ']') {
 				$pos--;
 				$prevChar = substr($json, $i - 1, 1);
 
-				if ('{' !== $prevChar && '[' !== $prevChar) {
+				if ($prevChar !== '{' && $prevChar !== '[') {
 					// If this character is the end of an element,
 					// output a new line and indent the next line
 					$result .= $newLine;
@@ -125,10 +127,10 @@ class PackageJson {
 
 			// If the last character was the beginning of an element,
 			// output a new line and indent the next line
-			if (',' === $char || '{' === $char || '[' === $char) {
+			if ($char === ',' || $char === '{' || $char === '[') {
 				$result .= $newLine;
 
-				if ('{' === $char || '[' === $char) {
+				if ($char === '{' || $char === '[') {
 					$pos++;
 				}
 

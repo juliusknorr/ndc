@@ -17,7 +17,11 @@ class Changelog extends Command {
 
 	private $changelogEntries = [];
 
-	public function __construct(private AppContext $appContext, private GitContext $gitContext, private GeneratorChangelog $changelogGenerator) {
+	public function __construct(
+		private AppContext $appContext,
+		private GitContext $gitContext,
+		private GeneratorChangelog $changelogGenerator,
+	) {
 		parent::__construct();
 	}
 
@@ -45,15 +49,15 @@ class Changelog extends Command {
 		$previousVersion = $this->getPreviousVersion($currentVersion);
 
 		if ($previous = $input->getOption('previous')) {
-			$previousVersion = substr($previous, 0, 1) === 'v' ? $previous : "v" . $previous;
+			$previousVersion = substr($previous, 0, 1) === 'v' ? $previous : 'v' . $previous;
 		}
 
 		if ($previousVersion === null) {
-			$output->writeln('<error>Could not find matching previous version for ' . $currentVersion. '.</error>');
+			$output->writeln('<error>Could not find matching previous version for ' . $currentVersion . '.</error>');
 			return 1;
 		}
 
-		$output->writeln('<info>Fetching changelog on branch ' . $branch. ' until ' . $previousVersion . ' for version ' . $currentVersion. '</info>');
+		$output->writeln('<info>Fetching changelog on branch ' . $branch . ' until ' . $previousVersion . ' for version ' . $currentVersion . '</info>');
 
 		$stringOutput = new BufferedOutput();
 
@@ -86,8 +90,8 @@ class Changelog extends Command {
 				$output->writeln('<error>Changelog entry for ' . $currentVersion . ' already exists.</error>');
 				return 1;
 			}
-			
-			$changelog = preg_replace('/^(##\s[A-Za-z0-9.-]+)(.*)$/m', $newChangelogEntry . "$1$2", $changelog, 1);
+
+			$changelog = preg_replace('/^(##\s[A-Za-z0-9.-]+)(.*)$/m', $newChangelogEntry . '$1$2', $changelog, 1);
 
 			file_put_contents($changelogFile, $changelog);
 			$output->writeln('<info>Updated CHANGELOG.md file content</info>');

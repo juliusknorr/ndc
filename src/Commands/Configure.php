@@ -14,7 +14,10 @@ use Symfony\Component\Console\Question\Question;
 
 class Configure extends Command {
 
-	public function __construct(private AuthorContext $authorContext, private ConfigContext $configContext) {
+	public function __construct(
+		private AuthorContext $authorContext,
+		private ConfigContext $configContext,
+	) {
 		parent::__construct('configure');
 		$this
 			->addOption('reconfigure', 'r', InputOption::VALUE_NONE)

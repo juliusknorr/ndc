@@ -12,7 +12,10 @@ use Twig\Loader\FilesystemLoader;
 final class FileCreator {
 	private Environment $twig;
 
-	public function __construct(protected AppContext $appContext, protected AuthorContext $authorContext) {
+	public function __construct(
+		protected AppContext $appContext,
+		protected AuthorContext $authorContext,
+	) {
 		$loader = new FilesystemLoader(__DIR__ . '/../stubs');
 		$this->twig = new Environment($loader, [
 			'autoescape' => false,
@@ -60,12 +63,12 @@ final class FileCreator {
 		return $this->appContext->getAppPath() . '/lib';
 	}
 
-	public function buildNewClassNamespace(string $inputName, string $libSubdirectory = null, $normalizeClassPostfix = null): string {
+	public function buildNewClassNamespace(string $inputName, ?string $libSubdirectory = null, $normalizeClassPostfix = null): string {
 		$inputName = $this->normalizeClass($inputName);
 		if ($libSubdirectory === '.') {
 			$libSubdirectory = '';
 		}
-		$baseNamespace = $this->appContext->getAppNamespace() . ($libSubdirectory ? "\\" . $libSubdirectory : '');
+		$baseNamespace = $this->appContext->getAppNamespace() . ($libSubdirectory ? '\\' . $libSubdirectory : '');
 		if (str_starts_with($inputName, $baseNamespace)) {
 			$inputName = substr($inputName, strlen($this->appContext->getAppNamespace()));
 		}
@@ -73,10 +76,10 @@ final class FileCreator {
 			$inputName = substr($inputName, strlen($libSubdirectory));
 		}
 		$inputName = trim($inputName, '\\');
-		return $this->normalizeClass($baseNamespace . "\\" . $inputName, $normalizeClassPostfix);
+		return $this->normalizeClass($baseNamespace . '\\' . $inputName, $normalizeClassPostfix);
 	}
 
-	protected function normalizeClass(string $class, string $normalizeClassPostfix = null): string {
+	protected function normalizeClass(string $class, ?string $normalizeClassPostfix = null): string {
 		$class = str_replace('/', '\\', $class);
 		$parts = explode('\\', $class);
 		$parts = array_map(fn ($part) => ucfirst($part), $parts);

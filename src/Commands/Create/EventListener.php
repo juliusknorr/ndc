@@ -14,7 +14,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 class EventListener extends Command {
 	use CreateTrait;
-	public function __construct(private FileCreator $fileCreator) {
+	public function __construct(
+		private FileCreator $fileCreator,
+	) {
 		parent::__construct('create:listener');
 
 		$this

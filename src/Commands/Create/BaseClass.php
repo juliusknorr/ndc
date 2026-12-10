@@ -13,7 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 class BaseClass extends Command {
 	use CreateTrait;
 
-	public function __construct(private FileCreator $fileCreator) {
+	public function __construct(
+		private FileCreator $fileCreator,
+	) {
 		parent::__construct('create:class');
 		$this
 			->setDescription('Creates a new class')

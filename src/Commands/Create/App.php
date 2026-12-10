@@ -23,9 +23,9 @@ class App extends Command {
 	private string $appPath;
 
 	public function __construct(
-		private FileCreator   $fileCreator,
+		private FileCreator $fileCreator,
 		private AuthorContext $authorContext,
-		private AppContext    $appContext
+		private AppContext $appContext,
 	) {
 		parent::__construct('create:app');
 

@@ -13,7 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 class Event extends Command {
 	use CreateTrait;
 
-	public function __construct(private FileCreator $fileCreator) {
+	public function __construct(
+		private FileCreator $fileCreator,
+	) {
 		parent::__construct('create:event');
 
 		$this
