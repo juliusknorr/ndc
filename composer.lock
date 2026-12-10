@@ -2661,16 +2661,16 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.6.0",
+            "version": "7.35.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "87faa423be1d83f0e4694d706122795700a88512"
+                "reference": "d8bec6ae3f45fc3da77256d8ff7ff42b57ef4bec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/87faa423be1d83f0e4694d706122795700a88512",
-                "reference": "87faa423be1d83f0e4694d706122795700a88512",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/d8bec6ae3f45fc3da77256d8ff7ff42b57ef4bec",
+                "reference": "d8bec6ae3f45fc3da77256d8ff7ff42b57ef4bec",
                 "shasum": ""
             },
             "require": {
@@ -2690,10 +2690,10 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.6.0"
+                "source": "https://github.com/psalm/phar/tree/7.35.0"
             },
-            "time": "2026-11-15T00:50:14+00:00",
-            "published-time": "2026-11-15T00:50:25+00:00"
+            "time": "2026-12-10T10:40:03+00:00",
+            "published-time": "2026-12-10T10:40:14+00:00"
         }
     ],
     "aliases": [],
