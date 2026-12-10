@@ -49,11 +49,10 @@ class Changelog {
 		foreach ($diff['commits'] as $commit) {
 			$fullMessage = $commit['commit']['message'];
 			[$firstLine,] = explode("\n", $fullMessage, 2);
-			if (strpos($firstLine, 'Merge pull request #') === 0) {
-				$firstLine = substr($firstLine, 20);
-				[$number, ] = explode(' ', $firstLine, 2);
-				$pullRequests[] = $number;
-				$output->writeln('PR ' . $number);
+			if (preg_match('/^Merge pull request #(\d+)/', $firstLine, $matches)
+				|| preg_match('/\(#(\d+)\)$/', $firstLine, $matches)) {
+				$pullRequests[] = $matches[1];
+				$output->writeln('PR ' . $matches[1]);
 			}
 		}
 		return $pullRequests;
