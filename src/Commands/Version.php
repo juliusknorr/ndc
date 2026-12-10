@@ -32,9 +32,7 @@ class Version extends Command {
 
 		$appInfo = $appContext->getAppInfo();
 		$newVersion = $this->increaseVersion((string)$appInfo->version, $level);
-		if (!empty($level)) {
-			$output->writeln('New version ' . $newVersion);
-		}
+		$output->writeln('New version ' . $newVersion);
 
 		if (!$input->getOption('dry')) {
 			$appInfo->setVersion($newVersion);
