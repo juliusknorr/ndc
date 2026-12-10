@@ -3,7 +3,7 @@
 
 use Nextcloud\DevCli\Application;
 
-require __DIR__.'/vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 // FIXME: Remove - Testing only
 $appDir = getenv('APPDIR');
