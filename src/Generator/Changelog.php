@@ -25,6 +25,17 @@ class Changelog {
 	}
 
 	/**
+	 * Pull request number of a merge commit ("Merge pull request #1 ...") or squash commit ("... (#1)")
+	 */
+	public static function pullRequestNumber(string $firstLine): ?string {
+		if (preg_match('/^Merge pull request #(\d+)/', $firstLine, $matches)
+			|| preg_match('/\(#(\d+)\)$/', $firstLine, $matches)) {
+			return $matches[1];
+		}
+		return null;
+	}
+
+	/**
 	 * Fetch commits between base and current version
 	 */
 	public function fetchPullrequests(?string $branch, $previousVersion, ?OutputInterface $output = null) {
@@ -45,14 +56,15 @@ class Changelog {
 			throw $e;
 		}
 
+		$pullRequests = [];
 		// Extract pull request number from merge commits
 		foreach ($diff['commits'] as $commit) {
 			$fullMessage = $commit['commit']['message'];
 			[$firstLine,] = explode("\n", $fullMessage, 2);
-			if (preg_match('/^Merge pull request #(\d+)/', $firstLine, $matches)
-				|| preg_match('/\(#(\d+)\)$/', $firstLine, $matches)) {
-				$pullRequests[] = $matches[1];
-				$output->writeln('PR ' . $matches[1]);
+			$number = self::pullRequestNumber($firstLine);
+			if ($number !== null) {
+				$pullRequests[] = $number;
+				$output->writeln('PR ' . $number);
 			}
 		}
 		return $pullRequests;
