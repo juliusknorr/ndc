@@ -4,3 +4,4 @@
 ndc.phar
 vendor/
 vendor-bin/*/vendor/
+test/my_app/
