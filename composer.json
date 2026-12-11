@@ -3,14 +3,13 @@
     "version": "0.1.0",
     "type": "project",
     "require": {
-        "symfony/console": "^6.0",
+        "symfony/console": "^8",
         "twig/twig": "^3.3",
         "ext-simplexml": "*",
         "php-di/php-di": "^7",
         "composer/semver": "^3.2",
         "knplabs/github-api": "^3.0",
-        "guzzlehttp/guzzle": "^7.0.1",
-        "http-interop/http-factory-guzzle": "^1.0",
+        "guzzlehttp/guzzle": "^8",
         "spatie/async": "^1.5",
         "symfony/process": "^6.0",
         "ext-dom": "*"
@@ -33,7 +32,7 @@
             "bamarni/composer-bin-plugin": true
         },
         "platform": {
-            "php": "8.3.0"
+            "php": "8.4.0"
         }
     },
     "require-dev": {
