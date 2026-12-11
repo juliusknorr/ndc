@@ -47,14 +47,22 @@ class GitContext {
 		return $process->getOutput();
 	}
 
-	public function getClient(): Client {
+	public function getToken(): string {
 		$githubToken = $this->configContext->getGithubToken();
 		if ($githubToken === null) {
 			throw new \InvalidArgumentException('No github token provided');
 		}
+		return $githubToken;
+	}
+
+	public static function createClient(string $token): Client {
 		$client = new Client();
-		$client->authenticate($githubToken, Client::AUTH_ACCESS_TOKEN);
+		$client->authenticate($token, Client::AUTH_ACCESS_TOKEN);
 		return $client;
+	}
+
+	public function getClient(): Client {
+		return self::createClient($this->getToken());
 	}
 
 }

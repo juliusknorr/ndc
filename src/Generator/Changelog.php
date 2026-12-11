@@ -60,7 +60,7 @@ class Changelog {
 
 	public function processPullRequests($pullRequests, $output) {
 		// Processing individual pull requests
-		$client = $this->gitContext->getClient();
+		$token = $this->gitContext->getToken();
 		$orgName = $this->gitContext->getGithubOrg();
 		$repoName = $this->gitContext->getGithubRepo();
 
@@ -71,9 +71,10 @@ class Changelog {
 		$progressBar = new ProgressBar($output, count($pullRequests));
 		$progressBar->start();
 		foreach ($pullRequests as $prNumber) {
-			$pool->add(function () use ($client, $prNumber, $orgName, $repoName, $output) {
+			// the client is created inside the child process, guzzle clients cannot be serialized
+			$pool->add(static function () use ($token, $prNumber, $orgName, $repoName) {
 				try {
-					return $client->api('pull_request')->show($orgName, $repoName, $prNumber);
+					return GitContext::createClient($token)->api('pull_request')->show($orgName, $repoName, $prNumber);
 				} catch (\Throwable $e) {
 					return $e;
 				}
