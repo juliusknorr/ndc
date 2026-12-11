@@ -37,13 +37,20 @@
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8",
-        "psalm/phar": "^7.0"
+        "psalm/phar": "^7.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nextcloud\\DevCli\\Tests\\": "tests/"
+        }
     },
     "scripts": {
         "build": "vendor/bin/box compile",
 		"cs:check": "vendor/bin/php-cs-fixer fix --dry-run --diff",
 		"cs:fix": "vendor/bin/php-cs-fixer fix",
 		"lint": "find src ndc.php -name \\*.php -print0 | xargs -0 -n1 php -l",
+		"test": "phpunit",
 		"psalm": "psalm.phar",
 		"psalm:fix": "psalm.phar --alter --issues=InvalidReturnType,InvalidNullableReturnType,MismatchingDocblockParamType,MismatchingDocblockReturnType,MissingParamType,InvalidFalsableReturnType",
 		"post-install-cmd": [
